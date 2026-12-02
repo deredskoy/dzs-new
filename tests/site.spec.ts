@@ -338,6 +338,27 @@ test('the sales tab stays in the catalogue without offers', async ({ page, reque
   expect((await request.get(base + 'product/info/prodam-reduktor-c2sh-800-20-11/')).status()).toBe(404);
 });
 
+test('the letter lies over the welcoming cover photo', async ({ page }) => {
+  for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto(base + 'about-company/');
+    const cover = page.locator('.letter-cover');
+    await expect(cover).toHaveAttribute('alt', 'Інженери з кресленням і верстатники в механічному цеху');
+    const photo = (await cover.boundingBox())!;
+    const letter = (await page.locator('.letter').boundingBox())!;
+    expect(letter.y, 'sheet top at ' + viewport.width).toBeGreaterThan(photo.y + photo.height / 2);
+    expect(letter.y, 'sheet top at ' + viewport.width).toBeLessThan(photo.y + photo.height);
+    expect(letter.x, 'photo on the left at ' + viewport.width).toBeGreaterThan(photo.x);
+    expect(letter.x + letter.width, 'photo on the right at ' + viewport.width).toBeLessThan(photo.x + photo.width);
+  }
+  // Phones show the photo edge to edge.
+  const photo = (await page.locator('.letter-cover').boundingBox())!;
+  expect(Math.round(photo.x)).toBe(0);
+  expect(Math.round(photo.width)).toBe(390);
+  await page.goto(base + 'en/about-company/');
+  await expect(page.locator('.letter-cover')).toHaveAttribute('alt', 'Engineers with a drawing and machinists in the machine shop');
+});
+
 test('company pages use the full width and keep their content', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(base + 'about-company/');

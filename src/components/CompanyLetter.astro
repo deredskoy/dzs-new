@@ -8,8 +8,11 @@ const { locale } = Astro.props;
 const t = translator(locale);
 const url = (path: string) => siteUrl(path, locale);
 // The address to customers, set as a letter on the new letterhead (client feedback, November 2026).
+// The client's welcoming photo (December 2026) is its cover; the letter lies over the photo's lower edge.
+const cover = { large: url('/media/workshop-welcome.jpg'), small: url('/media/workshop-welcome-800.jpg') };
 ---
 <section class="wrap letter-section" aria-labelledby="letter-greeting">
+  <img class="letter-cover" src={cover.large} srcset={`${cover.small} 800w, ${cover.large} 1448w`} sizes="(max-width: 1200px) 100vw, 1200px" width="1448" height="1086" alt={t('Інженери з кресленням і верстатники в механічному цеху')} fetchpriority="high"/>
   <article class="letter">
     <header class="letter-head">
       <img src={url('/media/logo-dzs.png')} width="181" height="201" alt=""/>

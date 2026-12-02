@@ -375,6 +375,9 @@ a.timeline-item:hover .timeline-title { text-decoration: underline; text-underli
 /* The address to customers is a letter on the letterhead, centred on the page. */
 .letter-section { padding-bottom: var(--section-space); }
 .letter { max-width: 780px; margin-inline: auto; padding: 48px 72px 56px; background: white; border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 28px 56px -36px #10244866; }
+/* The welcoming photo is the letter's cover: the sheet lies over its lower edge, with the photo showing on both sides. */
+.letter-cover { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 4%; border-radius: var(--radius); background: var(--wash); }
+.letter-cover + .letter { position: relative; width: min(780px, 100% - 64px); margin-top: -120px; box-shadow: 0 -12px 32px -16px #0918344d, 0 28px 56px -36px #10244866; }
 .letter-head { display: flex; align-items: center; gap: 18px; padding-bottom: 24px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
 .letter-head img { width: 54px; height: 60px; flex-shrink: 0; }
 .letter-org { font-size: 15px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; color: var(--navy); }
@@ -498,6 +501,7 @@ html:has(.document-viewer[open]) { overflow: hidden; }
   .company-aside { position: static; max-width: 560px; }
   .machine { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 32px; }
   .letter { padding: 40px 48px 48px; }
+  .letter-cover + .letter { margin-top: -96px; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
@@ -604,6 +608,9 @@ html:has(.document-viewer[open]) { overflow: hidden; }
   .letter-org { font-size: 13px; }
   .letter-greeting { font-size: 24px; }
   .letter-body, .letter-sign { font-size: 18px; }
+  /* Phones show the whole photo edge to edge; the sheet keeps the page width. */
+  .letter-cover { width: calc(100% + 40px); max-width: none; margin-inline: -20px; aspect-ratio: 4 / 3; border-radius: 0; }
+  .letter-cover + .letter { width: auto; margin-top: -64px; }
 }
 @media (max-width: 540px) {
   /* Phones keep the company name: the controls become 44 px icons and the language switch shows only the other language. */
@@ -643,10 +650,12 @@ html:has(.document-viewer[open]) { overflow: hidden; }
   .footer-brand { grid-column: auto; }
   .footer-bottom { flex-wrap: wrap; gap: 4px; }
   .contact-phone { font-size: 25px; }
+  .letter-cover { aspect-ratio: 1; object-position: 56% 0; }
 }
 @media (max-width: 400px) {
   .wrap { width: calc(100% - 32px); }
   .mobile-nav nav { padding-inline: 16px; }
+  .letter-cover { width: calc(100% + 32px); margin-inline: -16px; }
 }
 @media (max-width: 359px) {
   .brand-name { display: none; }
